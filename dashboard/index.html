@@ -1,14 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar — Pre-token protocols ranked by implied value</title>
+<title>Token Radar — radar-3 · 178 pre-token protocols ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" aria-busy="true"></main>
+<header class="top">
+  <div class="title">
+    <h1>Token Radar <span class="model">model radar-3</span></h1>
+    <p class="sub">Every protocol that records no token, ranked by implied value. Snapshot: DefiLlama, as of <b id="asof">2026-11-14</b>. Board 178 rows = 40 watchlist + 138 early finds below the $50M floor.</p>
+    <p class="warn">Implied values are order-of-magnitude estimates (median error 84%, 95% interval about &plusmn;60&times;), not exact values. Odds are a cross-sectional probability on the 14 Nov 2026 snapshot, not a forecast of whether or when a token is issued.</p>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<section class="panel" id="controls">
+  <input id="q" type="search" placeholder="Search name or slug" aria-label="Search name or slug">
+  <select id="verdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option><option>FARM</option><option>WATCH</option><option>SKIP</option>
+  </select>
+  <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <label class="check"><input id="watchlist" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort board">
+    <option value="rank">Sort: rank (implied)</option>
+    <option value="implied">Sort: implied value</option>
+    <option value="expected">Sort: expected value</option>
+    <option value="odds">Sort: odds</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="age">Sort: age</option>
+    <option value="cost">Sort: farm cost</option>
+  </select>
+</section>
+<p class="count" id="count"></p>
+<p class="chips" id="chips"></p>
+
+<main>
+<table id="board">
+  <thead><tr>
+    <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+    <th>Chains</th><th data-sort="tvl">TVL</th><th data-sort="growth">7d</th>
+    <th data-sort="implied">Implied</th><th data-sort="odds">Odds</th><th data-sort="expected">Expected</th>
+    <th data-sort="verdict">Verdict</th><th data-sort="cost">Farm cost</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<section class="panel detail" id="detail">
+  <h2>Protocol detail</h2>
+  <p class="muted">Click a row to see its value breakdown, odds, verdict and farm plan. The page recomputes implied value and odds from the snapshot figures with the same formulas the engine uses, and says whether the recomputation matches the board.</p>
+</section>
+
+<section class="panel" id="top10">
+  <h2>Top 10</h2>
+  <div class="twocol">
+    <div><h3>By implied value (the board rank)</h3><ol id="topImplied" class="toplist"></ol></div>
+    <div><h3>By expected value (implied &times; odds)</h3><ol id="topExpected" class="toplist"></ol>
+    <p class="muted">Rank is by implied value, never by expected. The two lists differ on purpose: a high implied value with low odds (nonce-capital, #6 by implied, $2.29M expected) is a SKIP, while a mid-board protocol with high odds (lightning-network, #14 by implied, $18.44M expected) is a FARM.</p></div>
+  </div>
+</section>
+
+<section class="panel" id="method">
+  <h2>How the model works</h2>
+  <div id="methodBody"></div>
+</section>
+
+<section class="panel" id="integrity">
+  <h2>Integrity strip — what the snapshot itself says is wrong or missing</h2>
+  <p class="muted">Every check is counted from the snapshot's ten fields. No board row is removed for integrity: each flag is handled by clamping, a default value, or a note shown in that row's detail view.</p>
+  <div id="integrityBody"></div>
+</section>
+
+<section class="panel" id="coverage">
+  <h2>Coverage — all 758 protocols, none hidden</h2>
+  <p class="muted">Board 178 rows = 40 watchlist + 138 early; the other 580 rows are accounted for here, not hidden. One protocol belongs to exactly one group (precedence: records a token, then watchlist, then known-parent, then visible rule, then versioned, then eligible).</p>
+  <div id="coverageBody"></div>
+  <p class="muted">Residual risk: a parent product below the $50M floor cannot be detected — no snapshot field reveals it — so the 138 early rows carry that risk.</p>
+</section>
+</main>
+
+<footer class="muted">Token Radar, model radar-3. Data: DefiLlama snapshot as of 2026-11-14, floor $50M, 758 protocols. Farm costs are estimates from TVL tier + a $5–$17 gas estimate; the snapshot carries no gas, yield or points-program data, so no airdrop, yield or points figure is ever stated as fact.</footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
